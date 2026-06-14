@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESTful API Service — Powerful API for Modern Applications</title>
+    <meta name="description" content="Fast, secure, scalable, and developer-friendly RESTful API services for modern applications.">
+    <meta name="keywords" content="REST API, API service, developer tools, web API, RESTful">
+    <meta property="og:title" content="RESTful API Service — Powerful API for Modern Applications">
+    <meta property="og:description" content="Fast, secure, scalable, and developer-friendly RESTful API services.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: {
+                primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#172554' },
+                dark: { 800:'#1e293b',850:'#172033',900:'#0f172a',950:'#020617' }
+            }}}
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+        body{font-family:'Inter',sans-serif}code,pre,.mono{font-family:'JetBrains Mono',monospace}
+        .reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.4,0,.2,1)}.reveal.active{opacity:1;transform:translateY(0)}
+        .reveal-left{opacity:0;transform:translateX(-40px);transition:all .7s cubic-bezier(.4,0,.2,1)}.reveal-left.active{opacity:1;transform:translateX(0)}
+        .reveal-right{opacity:0;transform:translateX(40px);transition:all .7s cubic-bezier(.4,0,.2,1)}.reveal-right.active{opacity:1;transform:translateX(0)}
+        .hero-gradient{background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(59,130,246,.15),transparent)}
+        .dark .hero-gradient{background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(59,130,246,.2),transparent)}
+        .glass{background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+        .dark .glass{background:rgba(15,23,42,.8)}
+        .code-block{background:#0d1117}.dark .code-block{background:#010409}
+        .code-keyword{color:#ff7b72}.code-string{color:#a5d6ff}.code-property{color:#79c0ff}
+        .code-boolean{color:#79c0ff}.code-method{color:#d2a8ff}.code-comment{color:#8b949e}.code-url{color:#7ee787}
+        #loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#fff;transition:opacity .4s,visibility .4s}
+        .dark #loader{background:#0f172a}#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-ring{width:48px;height:48px;border:3px solid #e5e7eb;border-top-color:#3b82f6;border-radius:50%;animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .pricing-popular{position:relative}.pricing-popular::before{content:'';position:absolute;inset:-2px;border-radius:1rem;background:linear-gradient(135deg,#3b82f6,#8b5cf6);z-index:-1}
+        .nav-scrolled{box-shadow:0 1px 3px rgba(0,0,0,.1)}.dark .nav-scrolled{box-shadow:0 1px 3px rgba(0,0,0,.5)}
+        .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}.faq-answer.open{max-height:300px}
+        .copied-toast{animation:fadeToast 1.5s ease forwards}
+        @keyframes fadeToast{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:translateY(0)}85%{opacity:1}100%{opacity:0}}
+        ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#f1f5f9}
+        .dark ::-webkit-scrollbar-track{background:#1e293b}::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:4px}
+        .dark ::-webkit-scrollbar-thumb{background:#475569}
+        .skip-link{position:absolute;top:-100%;left:16px;z-index:10000;padding:8px 16px;background:#2563eb;color:#fff;border-radius:0 0 8px 8px;font-size:14px;font-weight:600;transition:top .2s}.skip-link:focus{top:0}
+        .lang-tab.active{color:#2563eb;border-bottom-color:#2563eb}.dark .lang-tab.active{color:#60a5fa;border-bottom-color:#60a5fa}
+        .lang-content{display:none}.lang-content.active{display:block}
+        .marquee-track{display:flex;gap:3rem;animation:marquee 30s linear infinite}
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        .section-page{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+        .section-page.visible{opacity:1;transform:translateY(0)}
+        #backToTop{opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s}
+        #backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    </style>
+</head>
+<body class="bg-white dark:bg-dark-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div id="loader"><div class="flex flex-col items-center gap-4"><div class="loader-ring"></div><span class="text-sm text-gray-500 dark:text-gray-400 mono">Loading...</span></div></div>
+<div id="search-modal" class="fixed inset-0 z-[60] hidden bg-black/50" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="flex items-start justify-center pt-[15vh] px-4">
+        <div class="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden border border-gray-200 dark:border-dark-800">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-200 dark:border-dark-800">
+                <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="search-input" type="text" placeholder="Search documentation..." class="flex-1 bg-transparent outline-none text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400">
+                <kbd class="hidden sm:inline-flex px-2 py-0.5 text-xs text-gray-400 bg-gray-100 dark:bg-dark-800 rounded border border-gray-200 dark:border-dark-800">ESC</kbd>
+            </div>
+            <div id="search-results" class="max-h-80 overflow-y-auto p-2"><div class="px-3 py-6 text-center text-sm text-gray-400">Type to search...</div></div>
+        </div>
+    </div>
+</div>
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+                <span class="font-bold text-lg">API<span class="text-primary-600">Hub</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Features</a>
+                <a href="#docs" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Docs</a>
+                <a href="#pricing" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Pricing</a>
+                <a href="#faq" class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">FAQ</a>
+                <button id="searchBtn" class="flex items-center gap-2 px-3 py-1.5 text-sm text-gray-400 bg-gray-100 dark:bg-dark-800 rounded-lg hover:bg-gray-200 dark:hover:bg-dark-800/80 transition-colors" aria-label="Search">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <span class="hidden lg:inline">Search</span><kbd class="hidden lg:inline text-xs bg-white dark:bg-dark-900 px-1.5 py-0.5 rounded border border-gray-200 dark:border-dark-800">Ctrl+K</kbd>
+                </button>
+                <button id="darkToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-800 transition-colors" aria-label="Toggle dark mode">
+                    <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+                <a href="#cta" class="px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors">Get Started</a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-800 transition-colors" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-dark-800">
+        <div class="px-4 py-4 space-y-3">
+            <a href="#features" class="block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Features</a>
+            <a href="#docs" class="block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Docs</a>
+            <a href="#pricing" class="block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">Pricing</a>
+            <a href="#faq" class="block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400">FAQ</a>
+            <div class="flex items-center gap-3 pt-2">
+                <button id="darkToggleMobile" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-800 transition-colors" aria-label="Toggle dark mode">
+                    <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </button>
+                <a href="#cta" class="flex-1 text-center px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors">Get Started</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<main id="main-content">
+<!-- HERO -->
+<section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 hero-gradient overflow-hidden section-page">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary-200 dark:bg-primary-900/30 rounded-full blur-3xl opacity-40"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-primary-300 dark:bg-primary-800/20 rounded-full blur-3xl opacity-30"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="reveal"><span class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-xs font-semibold rounded-full mb-6 border border-primary-100 dark:border-primary-800"><span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>v2.0 — Now Available</span></div>
+            <h1 class="reveal text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6">Powerful <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-blue-400">RESTful API</span><br>for Modern Applications</h1>
+            <p class="reveal text-lg sm:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">Fast, secure, scalable, and developer-friendly API services. Build anything from mobile apps to enterprise platforms.</p>
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#cta" class="w-full sm:w-auto px-8 py-3.5 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition-all hover:shadow-lg hover:shadow-primary-500/25 active:scale-95">Get Started</a>
+                <a href="#docs" class="w-full sm:w-auto px-8 py-3.5 bg-white dark:bg-dark-800 text-gray-900 dark:text-white font-semibold rounded-xl border border-gray-200 dark:border-dark-800 hover:border-primary-300 dark:hover:border-primary-700 transition-all hover:shadow-lg active:scale-95">View Documentation</a>
+            </div>
+            <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500 dark:text-gray-400">
+                <div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>No credit card</div>
+                <div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>1,000 free requests</div>
+                <div class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Setup in 5 minutes</div>
+            </div>
+        </div>
+        <div class="reveal mt-16 max-w-3xl mx-auto">
+            <div class="code-block rounded-2xl border border-gray-800 overflow-hidden shadow-2xl">
+                <div class="flex items-center gap-2 px-4 py-3 border-b border-gray-800">
+                    <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div>
+                    <span class="text-xs text-gray-500 mono ml-2">terminal</span>
+                </div>
+                <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code><span class="text-gray-500">$</span> <span class="code-keyword">curl</span> <span class="code-url">https://api.example.com/v1/users</span> \
+  <span class="code-keyword">-H</span> <span class="code-string">"Authorization: Bearer YOUR_API_KEY"</span>
+
+<span class="code-comment">// Response (200 OK)</span>
+{
+  <span class="code-property">"success"</span>: <span class="code-boolean">true</span>,
+  <span class="code-property">"data"</span>: [
+    { <span class="code-property">"id"</span>: <span class="code-boolean">1</span>, <span class="code-property">"name"</span>: <span class="code-string">"John Doe"</span>, <span class="code-property">"email"</span>: <span class="code-string">"john@example.com"</span> }
+  ],
+  <span class="code-property">"meta"</span>: { <span class="code-property">"total"</span>: <span class="code-boolean">142</span>, <span class="code-property">"page"</span>: <span class="code-boolean">1</span> }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- TRUSTED BY -->
+<section class="py-12 border-y border-gray-100 dark:border-dark-800 section-page">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="reveal text-center text-sm font-medium text-gray-400 dark:text-gray-500 mb-8 uppercase tracking-wider">Trusted by teams at</p>
+        <div class="reveal overflow-hidden"><div class="marquee-track" aria-hidden="true">
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l-5.5 9.5L1 12l5.5 2.5L12 24l5.5-9.5L23 12l-5.5-2.5z"/></svg><span class="text-lg font-bold">Vercel</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="text-lg font-bold">Stripe</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg><span class="text-lg font-bold">Twitter</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg><span class="text-lg font-bold">GitHub</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"/></svg><span class="text-lg font-bold">Discord</span></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l-5.5 9.5L1 12l5.5 2.5L12 24l5.5-9.5L23 12l-5.5-2.5z"/></svg><span class="text-lg font-bold">Vercel</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><span class="text-lg font-bold">Stripe</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg><span class="text-lg font-bold">Twitter</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg><span class="text-lg font-bold">GitHub</span></div>
+            <div class="flex items-center gap-3 text-gray-300 dark:text-gray-600 flex-shrink-0"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286z"/></svg><span class="text-lg font-bold">Discord</span></div>
+        </div></div>
+    </div>
+</section>
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="py-20 lg:py-28 section-page">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">How It Works</span>
+            <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Start in 3 simple steps</h2>
+            <p class="reveal text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">Get up and running in minutes, not hours.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 relative">
+            <div class="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-primary-200 via-primary-400 to-primary-200 dark:from-primary-800 dark:via-primary-600 dark:to-primary-800"></div>
+            <div class="reveal text-center relative">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center relative z-10"><span class="text-3xl font-extrabold text-primary-600">1</span></div>
+                <h3 class="text-lg font-bold mb-2">Create Account</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Sign up for free in seconds. No credit card required.</p>
+            </div>
+            <div class="reveal text-center relative" style="transition-delay:0.15s">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center relative z-10"><span class="text-3xl font-extrabold text-primary-600">2</span></div>
+                <h3 class="text-lg font-bold mb-2">Get API Key</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Generate your API key from the dashboard instantly.</p>
+            </div>
+            <div class="reveal text-center relative" style="transition-delay:0.3s">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-2xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center relative z-10"><span class="text-3xl font-extrabold text-primary-600">3</span></div>
+                <h3 class="text-lg font-bold mb-2">Start Building</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Integrate with our SDKs or call the API directly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FEATURES -->
+<section id="features" class="py-20 lg:py-28 bg-gray-50 dark:bg-dark-850 section-page">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">Features</span>
+            <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Everything you need to ship fast</h2>
+            <p class="reveal text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">Built for developers who demand performance, security, and reliability at scale.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div class="reveal group p-8 rounded-2xl border border-gray-100 dark:border-dark-800 hover:border-primary-200 dark:hover:border-primary-800 bg-white dark:bg-dark-850 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-300">
+                <div class="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+                <h3 class="text-lg font-semibold mb-2">High Performance</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Sub-50ms response times with global CDN distribution and intelligent caching strategies.</p>
+            </div>
+            <div class="reveal group p-8 rounded-2xl border border-gray-100 dark:border-dark-800 hover:border-primary-200 dark:hover:border-primary-800 bg-white dark:bg-dark-850 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-300">
+                <div class="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
+                <h3 class="text-lg font-semibold mb-2">Secure Authentication</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">OAuth 2.0, JWT, and API key authentication with automatic token rotation and revocation.</p>
+            </div>
+            <div class="reveal group p-8 rounded-2xl border border-gray-100 dark:border-dark-800 hover:border-primary-200 dark:hover:border-primary-800 bg-white dark:bg-dark-850 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-300">
+                <div class="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+                <h3 class="text-lg font-semibold mb-2">Comprehensive Docs</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Interactive API documentation with code samples in 8+ languages and live testing.</p>
+            </div>
+            <div class="reveal group p-8 rounded-2xl border border-gray-100 dark:border-dark-800 hover:border-primary-200 dark:hover:border-primary-800 bg-white dark:bg-dark-850 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-300">
+                <div class="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg></div>
+                <h3 class="text-lg font-semibold mb-2">Rate Limiting</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Smart rate limiting with tier-based quotas to ensure fair usage and optimal performance.</p>
+            </div>
+            <div class="reveal group p-8 rounded-2xl border border-gray-100 dark:border-dark-800 hover:border-primary-200 dark:hover:border-primary-800 bg-white dark:bg-dark-850 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-300">
+                <div class="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+                <h3 class="text-lg font-semibold mb-2">Real-time Monitoring</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Live dashboards with request analytics, error tracking, and performance metrics.</p>
+            </div>
+            <div class="reveal group p-8 rounded-2xl border border-gray-100 dark:border-dark-800 hover:border-primary-200 dark:hover:border-primary-800 bg-white dark:bg-dark-850 hover:shadow-xl hover:shadow-primary-500/5 transition-all duration-300">
+                <div class="w-12 h-12 bg-primary-50 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"><svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H6a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg></div>
+                <h3 class="text-lg font-semibold mb-2">Easy Integration</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Official SDKs for Python, Node.js, Go, Ruby, Java, and more. Integrate in minutes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- API DOCS with Language Tabs -->
+<section id="docs" class="py-20 lg:py-28 section-page">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">Documentation</span>
+            <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Simple, Powerful API</h2>
+            <p class="reveal text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">Explore our RESTful endpoints. Clean JSON responses, consistent error handling.</p>
+        </div>
+        <div class="reveal max-w-3xl mx-auto mb-10">
+            <div class="code-block rounded-2xl border border-gray-200 dark:border-dark-800 overflow-hidden">
+                <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-dark-800">
+                    <div class="flex items-center gap-3"><span class="px-2.5 py-0.5 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold rounded mono">GET</span><span class="text-sm font-medium mono text-gray-700 dark:text-gray-300">/api/v1/users</span></div>
+                    <button onclick="copyCode(this)" class="copy-btn p-1.5 rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-gray-200" title="Copy"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
+                </div>
+                <div class="flex gap-0 border-b border-gray-200 dark:border-dark-800 px-2" role="tablist">
+                    <button class="lang-tab active px-4 py-2.5 text-xs font-semibold border-b-2 border-primary-600 text-primary-600 dark:text-primary-400 transition-colors" onclick="switchLang(this,'curl')" role="tab">cURL</button>
+                    <button class="lang-tab px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors" onclick="switchLang(this,'python')" role="tab">Python</button>
+                    <button class="lang-tab px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors" onclick="switchLang(this,'nodejs')" role="tab">Node.js</button>
+                    <button class="lang-tab px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors" onclick="switchLang(this,'go')" role="tab">Go</button>
+                </div>
+                <div class="lang-content active" data-lang="curl"><pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code><span class="text-gray-500">$</span> <span class="code-keyword">curl</span> <span class="code-url">https://api.example.com/v1/users</span> \
+  <span class="code-keyword">-H</span> <span class="code-string">"Authorization: Bearer YOUR_API_KEY"</span></code></pre></div>
+                <div class="lang-content" data-lang="python"><pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code><span class="code-keyword">import</span> requests
+
+response = requests.<span class="code-method">get</span>(
+    <span class="code-string">"https://api.example.com/v1/users"</span>,
+    headers={<span class="code-string">"Authorization"</span>: <span class="code-string">"Bearer YOUR_API_KEY"</span>}
+)
+<span class="code-keyword">print</span>(response.<span class="code-method">json</span>())</code></pre></div>
+                <div class="lang-content" data-lang="nodejs"><pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code><span class="code-keyword">const</span> response = <span class="code-keyword">await</span> <span class="code-method">fetch</span>(<span class="code-string">"https://api.example.com/v1/users"</span>, {
+  headers: { <span class="code-string">"Authorization"</span>: <span class="code-string">"Bearer YOUR_API_KEY"</span> }
+});
+<span class="code-keyword">const</span> data = <span class="code-keyword">await</span> response.<span class="code-method">json</span>();
+console.<span class="code-method">log</span>(data);</code></pre></div>
+                <div class="lang-content" data-lang="go"><pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code>req, _ := http.<span class="code-method">NewRequest</span>(<span class="code-string">"GET"</span>, <span class="code-string">"https://api.example.com/v1/users"</span>, <span class="code-keyword">nil</span>)
+req.Header.<span class="code-method">Set</span>(<span class="code-string">"Authorization"</span>, <span class="code-string">"Bearer YOUR_API_KEY"</span>)
+resp, _ := http.DefaultClient.<span class="code-method">Do</span>(req)
+<span class="code-keyword">defer</span> resp.Body.<span class="code-method">Close</span>()</code></pre></div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="reveal-left"><div class="code-block rounded-2xl border border-gray-200 dark:border-dark-800 overflow-hidden hover:border-primary-300 dark:hover:border-primary-700 transition-colors">
+                <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-dark-800"><div class="flex items-center gap-3"><span class="px-2.5 py-0.5 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold rounded mono">GET</span><span class="text-sm font-medium mono text-gray-700 dark:text-gray-300">/api/v1/users</span></div><button onclick="copyCode(this)" class="copy-btn p-1.5 rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-gray-200"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div>
+                <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code>{ <span class="code-property">"success"</span>: <span class="code-boolean">true</span>, <span class="code-property">"data"</span>: [{ <span class="code-property">"id"</span>: <span class="code-boolean">1</span>, <span class="code-property">"name"</span>: <span class="code-string">"John Doe"</span>, <span class="code-property">"email"</span>: <span class="code-string">"john@example.com"</span>, <span class="code-property">"role"</span>: <span class="code-string">"admin"</span> }], <span class="code-property">"meta"</span>: { <span class="code-property">"total"</span>: <span class="code-boolean">142</span>, <span class="code-property">"page"</span>: <span class="code-boolean">1</span> } }</code></pre>
+            </div></div>
+            <div class="reveal-right"><div class="code-block rounded-2xl border border-gray-200 dark:border-dark-800 overflow-hidden hover:border-primary-300 dark:hover:border-primary-700 transition-colors">
+                <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-dark-800"><div class="flex items-center gap-3"><span class="px-2.5 py-0.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold rounded mono">POST</span><span class="text-sm font-medium mono text-gray-700 dark:text-gray-300">/api/v1/users</span></div><button onclick="copyCode(this)" class="copy-btn p-1.5 rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-gray-200"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div>
+                <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code><span class="code-comment">// Response (201 Created)</span>
+{ <span class="code-property">"success"</span>: <span class="code-boolean">true</span>, <span class="code-property">"data"</span>: { <span class="code-property">"id"</span>: <span class="code-boolean">2</span>, <span class="code-property">"name"</span>: <span class="code-string">"Jane Smith"</span>, <span class="code-property">"email"</span>: <span class="code-string">"jane@example.com"</span> } }</code></pre>
+            </div></div>
+            <div class="reveal-left"><div class="code-block rounded-2xl border border-gray-200 dark:border-dark-800 overflow-hidden hover:border-primary-300 dark:hover:border-primary-700 transition-colors">
+                <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-dark-800"><div class="flex items-center gap-3"><span class="px-2.5 py-0.5 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-bold rounded mono">GET</span><span class="text-sm font-medium mono text-gray-700 dark:text-gray-300">/api/v1/products</span></div><button onclick="copyCode(this)" class="copy-btn p-1.5 rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-gray-200"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div>
+                <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code>{ <span class="code-property">"success"</span>: <span class="code-boolean">true</span>, <span class="code-property">"data"</span>: [{ <span class="code-property">"id"</span>: <span class="code-boolean">101</span>, <span class="code-property">"name"</span>: <span class="code-string">"API Pro License"</span>, <span class="code-property">"price"</span>: <span class="code-boolean">49.99</span>, <span class="code-property">"currency"</span>: <span class="code-string">"USD"</span> }] }</code></pre>
+            </div></div>
+            <div class="reveal-right"><div class="code-block rounded-2xl border border-gray-200 dark:border-dark-800 overflow-hidden hover:border-primary-300 dark:hover:border-primary-700 transition-colors">
+                <div class="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-dark-800"><div class="flex items-center gap-3"><span class="px-2.5 py-0.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold rounded mono">POST</span><span class="text-sm font-medium mono text-gray-700 dark:text-gray-300">/api/v1/orders</span></div><button onclick="copyCode(this)" class="copy-btn p-1.5 rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-gray-200"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div>
+                <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code><span class="code-comment">// Response (201 Created)</span>
+{ <span class="code-property">"success"</span>: <span class="code-boolean">true</span>, <span class="code-property">"data"</span>: { <span class="code-property">"order_id"</span>: <span class="code-string">"ord_8x7k2m"</span>, <span class="code-property">"total"</span>: <span class="code-boolean">99.98</span>, <span class="code-property">"status"</span>: <span class="code-string">"confirmed"</span> } }</code></pre>
+            </div></div>
+        </div>
+    </div>
+</section>
+<!-- API PLAYGROUND -->
+<section id="playground" class="py-20 lg:py-28 bg-gray-50 dark:bg-dark-850 section-page">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">Try It</span>
+            <h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">API Playground</h2>
+            <p class="reveal text-gray-600 dark:text-gray-400 text-lg">Test our API endpoints directly from your browser.</p>
+        </div>
+        <div class="reveal code-block rounded-2xl border border-gray-200 dark:border-dark-800 overflow-hidden shadow-xl">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-200 dark:border-dark-800"><div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-500"></div><div class="w-3 h-3 rounded-full bg-yellow-500"></div><div class="w-3 h-3 rounded-full bg-green-500"></div></div><span class="text-xs text-gray-500 mono ml-2">playground</span></div>
+            <div class="p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <select id="pgMethod" class="px-4 py-2.5 bg-gray-800 text-white text-sm font-bold rounded-lg border border-gray-700 focus:border-primary-500 outline-none mono"><option value="GET">GET</option><option value="POST">POST</option><option value="PUT">PUT</option><option value="DELETE">DELETE</option></select>
+                    <select id="pgEndpoint" class="flex-1 px-4 py-2.5 bg-gray-800 text-white text-sm rounded-lg border border-gray-700 focus:border-primary-500 outline-none mono"><option value="/api/v1/users">/api/v1/users</option><option value="/api/v1/products">/api/v1/products</option><option value="/api/v1/orders">/api/v1/orders</option><option value="/api/v1/auth/login">/api/v1/auth/login</option></select>
+                    <button onclick="runPlayground()" class="px-6 py-2.5 bg-primary-600 text-white text-sm font-semibold rounded-lg hover:bg-primary-700 transition-colors active:scale-95">Send</button>
+                </div>
+                <div><label for="pgBody" class="block text-xs text-gray-400 mb-1.5 mono">Request Body (JSON)</label><textarea id="pgBody" rows="4" class="w-full px-4 py-3 bg-gray-800 text-green-400 text-sm rounded-lg border border-gray-700 focus:border-primary-500 outline-none mono resize-none" placeholder='{"name": "John Doe", "email": "john@example.com"}'></textarea></div>
+                <div><div class="flex items-center justify-between mb-1.5"><label class="text-xs text-gray-400 mono">Response</label><span id="pgStatus" class="text-xs mono text-gray-500"></span></div><pre id="pgOutput" class="min-h-[120px] p-4 bg-gray-900 text-sm rounded-lg border border-gray-700 overflow-x-auto mono text-green-400"><span class="text-gray-500">// Click "Send" to see the response</span></pre></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- PRICING -->
+<section id="pricing" class="py-20 lg:py-28 section-page">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16"><span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">Pricing</span><h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Simple, transparent pricing</h2><p class="reveal text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">Start for free, scale as you grow. No hidden fees.</p></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div class="reveal p-8 rounded-2xl border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-850 hover:shadow-xl transition-all duration-300">
+                <h3 class="text-lg font-semibold mb-1">Free</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Perfect for getting started</p>
+                <div class="mb-6"><span class="text-4xl font-extrabold">$0</span><span class="text-gray-500 dark:text-gray-400 text-sm">/month</span></div>
+                <ul class="space-y-3 mb-8 text-sm">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>1,000 requests/day</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Basic support</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Community forum access</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-gray-300 dark:text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>Webhook support</li>
+                </ul>
+                <a href="#" class="block w-full py-3 text-center text-sm font-semibold rounded-xl border border-gray-300 dark:border-dark-800 hover:border-primary-400 dark:hover:border-primary-700 transition-colors">Get Started Free</a>
+            </div>
+            <div class="reveal pricing-popular p-8 rounded-2xl bg-white dark:bg-dark-850 relative">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary-600 text-white text-xs font-bold rounded-full">Most Popular</div>
+                <h3 class="text-lg font-semibold mb-1">Pro</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-6">For growing applications</p>
+                <div class="mb-6"><span class="text-4xl font-extrabold">$29</span><span class="text-gray-500 dark:text-gray-400 text-sm">/month</span></div>
+                <ul class="space-y-3 mb-8 text-sm">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>100,000 requests/day</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Priority support</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Webhook support</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Analytics dashboard</li>
+                </ul>
+                <a href="#" class="block w-full py-3 text-center text-sm font-semibold rounded-xl bg-primary-600 text-white hover:bg-primary-700 transition-colors hover:shadow-lg hover:shadow-primary-500/25">Start Pro Trial</a>
+            </div>
+            <div class="reveal p-8 rounded-2xl border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-850 hover:shadow-xl transition-all duration-300">
+                <h3 class="text-lg font-semibold mb-1">Enterprise</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-6">For large-scale operations</p>
+                <div class="mb-6"><span class="text-4xl font-extrabold">Custom</span></div>
+                <ul class="space-y-3 mb-8 text-sm">
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Unlimited requests</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Dedicated support</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Custom SLA</li>
+                    <li class="flex items-center gap-3"><svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>On-premise option</li>
+                </ul>
+                <a href="#" class="block w-full py-3 text-center text-sm font-semibold rounded-xl border border-gray-300 dark:border-dark-800 hover:border-primary-400 dark:hover:border-primary-700 transition-colors">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FEATURE COMPARISON TABLE -->
+<section class="py-20 lg:py-28 bg-gray-50 dark:bg-dark-850 section-page">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12"><span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">Compare Plans</span><h2 class="reveal text-3xl sm:text-4xl font-bold mt-3 mb-4">Feature comparison</h2></div>
+        <div class="reveal overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead><tr class="border-b border-gray-200 dark:border-dark-800"><th class="text-left py-4 px-4 font-semibold text-gray-600 dark:text-gray-300">Feature</th><th class="text-center py-4 px-4 font-semibold text-gray-600 dark:text-gray-300">Free</th><th class="text-center py-4 px-4 font-semibold text-primary-600 dark:text-primary-400">Pro</th><th class="text-center py-4 px-4 font-semibold text-gray-600 dark:text-gray-300">Enterprise</th></tr></thead>
+                <tbody>
+                    <tr class="border-b border-gray-100 dark:border-dark-800"><td class="py-3.5 px-4 text-gray-700 dark:text-gray-300">API Requests</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">1,000/day</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">100,000/day</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">Unlimited</td></tr>
+                    <tr class="border-b border-gray-100 dark:border-dark-800 bg-gray-50/50 dark:bg-dark-850/50"><td class="py-3.5 px-4 text-gray-700 dark:text-gray-300">Rate Limiting</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">100/min</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">1,000/min</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">Custom</td></tr>
+                    <tr class="border-b border-gray-100 dark:border-dark-800"><td class="py-3.5 px-4 text-gray-700 dark:text-gray-300">Webhooks</td><td class="py-3.5 px-4 text-center"><svg class="w-5 h-5 text-gray-300 dark:text-gray-600 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></td><td class="py-3.5 px-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></td><td class="py-3.5 px-4 text-center"><svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></td></tr>
+                    <tr class="border-b border-gray-100 dark:border-dark-800 bg-gray-50/50 dark:bg-dark-850/50"><td class="py-3.5 px-4 text-gray-700 dark:text-gray-300">Analytics</td><td class="py-3.5 px-4 text-center text-gray-400">Basic</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">Advanced</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">Custom</td></tr>
+                    <tr class="border-b border-gray-100 dark:border-dark-800"><td class="py-3.5 px-4 text-gray-700 dark:text-gray-300">SDKs</td><td class="py-3.5 px-4 text-center text-gray-400">3 langs</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">All 8 SDKs</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">All + Custom</td></tr>
+                    <tr class="border-b border-gray-100 dark:border-dark-800 bg-gray-50/50 dark:bg-dark-850/50"><td class="py-3.5 px-4 text-gray-700 dark:text-gray-300">SLA</td><td class="py-3.5 px-4 text-center text-gray-400">-</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">99.9%</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">99.99%</td></tr>
+                    <tr class="bg-gray-50/50 dark:bg-dark-850/50"><td class="py-3.5 px-4 text-gray-700 dark:text-gray-300">Support</td><td class="py-3.5 px-4 text-center text-gray-400">Community</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">Priority Email</td><td class="py-3.5 px-4 text-center text-gray-600 dark:text-gray-400">Dedicated 24/7</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+<!-- STATISTICS -->
+<section class="py-20 lg:py-28 bg-primary-600 relative overflow-hidden section-page">
+    <div class="absolute inset-0 opacity-10"><div class="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div><div class="absolute bottom-0 right-1/4 w-96 h-96 bg-white rounded-full blur-3xl"></div></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            <div class="reveal"><div class="text-4xl lg:text-5xl font-extrabold text-white counter" data-target="10">0</div><div class="text-primary-100 text-lg font-medium mt-1">M+ API Requests</div></div>
+            <div class="reveal"><div class="text-4xl lg:text-5xl font-extrabold text-white counter" data-target="5000">0</div><div class="text-primary-100 text-lg font-medium mt-1">+ Developers</div></div>
+            <div class="reveal"><div class="text-4xl lg:text-5xl font-extrabold text-white"><span class="counter" data-target="99.99">0</span>%</div><div class="text-primary-100 text-lg font-medium mt-1">Uptime</div></div>
+            <div class="reveal"><div class="text-4xl lg:text-5xl font-extrabold text-white"><span class="counter" data-target="100">0</span>+</div><div class="text-primary-100 text-lg font-medium mt-1">Integrations</div></div>
+        </div>
+    </div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="py-20 lg:py-28 section-page">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16"><span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">Testimonials</span><h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Loved by developers</h2><p class="reveal text-gray-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">See what developers worldwide are saying about our API platform.</p></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="reveal p-8 rounded-2xl border border-gray-100 dark:border-dark-800 bg-white dark:bg-dark-850 hover:shadow-xl transition-all duration-300">
+                <div class="flex gap-1 mb-4" aria-label="5 out of 5 stars"><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">"The API is incredibly fast and well-documented. We integrated it into our product in under an hour."</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-sm" aria-hidden="true">SK</div><div><div class="text-sm font-semibold">Sarah Kim</div><div class="text-xs text-gray-500 dark:text-gray-400">CTO, TechFlow</div></div></div>
+            </div>
+            <div class="reveal p-8 rounded-2xl border border-gray-100 dark:border-dark-800 bg-white dark:bg-dark-850 hover:shadow-xl transition-all duration-300">
+                <div class="flex gap-1 mb-4" aria-label="5 out of 5 stars"><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">"We switched from a competitor and never looked back. The documentation is top-notch and the SDKs saved us weeks."</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold text-sm" aria-hidden="true">MR</div><div><div class="text-sm font-semibold">Marcus Rodriguez</div><div class="text-xs text-gray-500 dark:text-gray-400">Lead Dev, NexusLabs</div></div></div>
+            </div>
+            <div class="reveal p-8 rounded-2xl border border-gray-100 dark:border-dark-800 bg-white dark:bg-dark-850 hover:shadow-xl transition-all duration-300">
+                <div class="flex gap-1 mb-4" aria-label="5 out of 5 stars"><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg></div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">"The real-time monitoring dashboard gives us incredible visibility. We reduced incident response time by 60%."</p>
+                <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white font-bold text-sm" aria-hidden="true">EP</div><div><div class="text-sm font-semibold">Elena Petrova</div><div class="text-xs text-gray-500 dark:text-gray-400">SRE, DataPulse</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FAQ -->
+<section id="faq" class="py-20 lg:py-28 bg-gray-50 dark:bg-dark-850 section-page">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16"><span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">FAQ</span><h2 class="reveal text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 mb-4">Frequently asked questions</h2><p class="reveal text-gray-600 dark:text-gray-400 text-lg">Everything you need to know about the platform.</p></div>
+        <div class="space-y-4">
+            <div class="reveal faq-item rounded-xl border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-900 overflow-hidden transition-all">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left"><span class="text-sm font-semibold pr-4">How secure is the API?</span><svg class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Our API uses industry-standard TLS 1.3 encryption, OAuth 2.0 authentication, and automatic token rotation. All data is encrypted at rest with AES-256. We undergo regular SOC 2 Type II audits.</div></div>
+            </div>
+            <div class="reveal faq-item rounded-xl border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-900 overflow-hidden transition-all">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left"><span class="text-sm font-semibold pr-4">What authentication methods are supported?</span><svg class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">We support API Key authentication for simple integrations, OAuth 2.0 for delegated access, and JWT tokens for stateless authentication. Each method includes automatic key rotation.</div></div>
+            </div>
+            <div class="reveal faq-item rounded-xl border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-900 overflow-hidden transition-all">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left"><span class="text-sm font-semibold pr-4">Is there rate limiting?</span><svg class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Yes. Rate limits vary by plan: Free (1,000 req/day), Pro (100,000 req/day), and Enterprise (unlimited). Rate limit headers are included in every response.</div></div>
+            </div>
+            <div class="reveal faq-item rounded-xl border border-gray-200 dark:border-dark-800 bg-white dark:bg-dark-900 overflow-hidden transition-all">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-left"><span class="text-sm font-semibold pr-4">Do you provide SDKs?</span><svg class="w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="faq-answer"><div class="px-6 pb-5 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Yes, we provide official SDKs for Python, Node.js, Go, Ruby, Java, PHP, C#, and Swift. All SDKs are open-source and well-documented.</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- CHANGELOG -->
+<section class="py-20 lg:py-28 section-page">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12"><span class="reveal text-primary-600 dark:text-primary-400 text-sm font-semibold tracking-wider uppercase">What's New</span><h2 class="reveal text-3xl sm:text-4xl font-bold mt-3 mb-4">Changelog</h2></div>
+        <div class="space-y-8">
+            <div class="reveal relative pl-8 border-l-2 border-primary-200 dark:border-primary-800">
+                <div class="absolute -left-2 top-0 w-3.5 h-3.5 bg-primary-600 rounded-full border-2 border-white dark:border-dark-900"></div>
+                <div class="text-xs text-primary-600 dark:text-primary-400 font-semibold mb-1">June 10, 2026</div>
+                <h3 class="font-bold mb-1">v2.0 — New Dashboard & SDKs</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">Redesigned analytics dashboard, new Go and Swift SDKs, and improved rate limiting controls.</p>
+            </div>
+            <div class="reveal relative pl-8 border-l-2 border-primary-200 dark:border-primary-800">
+                <div class="absolute -left-2 top-0 w-3.5 h-3.5 bg-primary-400 rounded-full border-2 border-white dark:border-dark-900"></div>
+                <div class="text-xs text-primary-600 dark:text-primary-400 font-semibold mb-1">May 22, 2026</div>
+                <h3 class="font-bold mb-1">v1.8 — Webhook Enhancements</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">Added webhook retry logic, custom headers support, and webhook event filtering.</p>
+            </div>
+            <div class="reveal relative pl-8 border-l-2 border-primary-200 dark:border-primary-800">
+                <div class="absolute -left-2 top-0 w-3.5 h-3.5 bg-primary-400 rounded-full border-2 border-white dark:border-dark-900"></div>
+                <div class="text-xs text-primary-600 dark:text-primary-400 font-semibold mb-1">April 15, 2026</div>
+                <h3 class="font-bold mb-1">v1.7 — OAuth 2.0 Support</h3>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">Full OAuth 2.0 support with PKCE flow, token refresh, and scoped permissions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- NEWSLETTER -->
+<section class="py-20 lg:py-28 bg-gray-50 dark:bg-dark-850 section-page">
+    <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="reveal text-3xl sm:text-4xl font-bold mb-4">Stay updated</h2>
+        <p class="reveal text-gray-600 dark:text-gray-400 mb-8">Get the latest API updates, guides, and tips delivered to your inbox.</p>
+        <form onsubmit="handleNewsletter(event)" class="reveal flex flex-col sm:flex-row gap-3">
+            <input type="email" placeholder="you@example.com" required class="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-dark-800 bg-white dark:bg-dark-900 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all">
+            <button type="submit" class="px-6 py-3 bg-primary-600 text-white text-sm font-semibold rounded-xl hover:bg-primary-700 transition-colors active:scale-95">Subscribe</button>
+        </form>
+        <p id="newsletter-msg" class="text-sm text-green-600 dark:text-green-400 mt-3 hidden">Thanks for subscribing!</p>
+    </div>
+</section>
+<!-- CTA -->
+<section id="cta" class="py-20 lg:py-28 section-page">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative rounded-3xl bg-gradient-to-br from-primary-600 to-blue-700 p-12 lg:p-16 text-center overflow-hidden">
+            <div class="absolute inset-0 opacity-10"><div class="absolute top-0 right-0 w-64 h-64 bg-white rounded-full blur-3xl"></div><div class="absolute bottom-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl"></div></div>
+            <div class="relative">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">Start Building Today</h2>
+                <p class="text-primary-100 text-lg max-w-xl mx-auto mb-8">Get your free API key in seconds and start integrating powerful features.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#" class="w-full sm:w-auto px-8 py-3.5 bg-white text-primary-700 font-semibold rounded-xl hover:bg-primary-50 transition-all hover:shadow-lg active:scale-95">Get API Key</a>
+                    <a href="#docs" class="w-full sm:w-auto px-8 py-3.5 bg-white/10 text-white font-semibold rounded-xl border border-white/20 hover:bg-white/20 transition-all active:scale-95">Read Docs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="border-t border-gray-200 dark:border-dark-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+            <div class="col-span-2">
+                <a href="#" class="flex items-center gap-2 mb-4"><div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-bold text-lg">API<span class="text-primary-600">Hub</span></span></a>
+                <p class="text-sm text-gray-600 dark:text-gray-400 max-w-xs leading-relaxed">Fast, secure, and scalable RESTful API services for modern applications. Built by developers, for developers.</p>
+                <div class="flex gap-4 mt-6">
+                    <a href="#" class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-dark-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-900/30 dark:hover:text-primary-400 transition-colors" aria-label="GitHub"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-dark-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-900/30 dark:hover:text-primary-400 transition-colors" aria-label="Twitter"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-dark-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-900/30 dark:hover:text-primary-400 transition-colors" aria-label="LinkedIn"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-dark-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-900/30 dark:hover:text-primary-400 transition-colors" aria-label="Discord"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg></a>
+                </div>
+            </div>
+            <div><h4 class="font-semibold text-sm mb-4">Product</h4><ul class="space-y-2.5"><li><a href="#features" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Features</a></li><li><a href="#pricing" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Pricing</a></li><li><a href="#docs" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Documentation</a></li><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Changelog</a></li></ul></div>
+            <div><h4 class="font-semibold text-sm mb-4">Company</h4><ul class="space-y-2.5"><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a></li><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Blog</a></li><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Careers</a></li><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a></li></ul></div>
+            <div><h4 class="font-semibold text-sm mb-4">Legal</h4><ul class="space-y-2.5"><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Privacy Policy</a></li><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Terms of Service</a></li><li><a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Security</a></li><li><a href="https://status.example.com" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors inline-flex items-center gap-1.5">Status<span class="w-1.5 h-1.5 bg-green-500 rounded-full inline-block"></span></a></li></ul></div>
+        </div>
+        <div class="border-t border-gray-200 dark:border-dark-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">&copy; 2026 APIHub. All rights reserved.</p>
+            <div class="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400"><span class="w-2 h-2 bg-green-500 rounded-full"></span>All systems operational</div>
+        </div>
+    </div>
+</footer>
+<!-- BACK TO TOP -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 z-40 w-11 h-11 bg-primary-600 text-white rounded-xl shadow-lg hover:bg-primary-700 transition-all flex items-center justify-center" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+</button>
+<!-- TOAST -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<!-- SCRIPTS -->
+<script>
+(function(){
+    // Loader
+    window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loader').classList.add('hidden')},500)});
+    // Dark mode
+    var html=document.documentElement;
+    var dt=document.querySelectorAll('#darkToggle,#darkToggleMobile');
+    if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme:dark)').matches))html.classList.add('dark');
+    dt.forEach(function(b){b.addEventListener('click',function(){html.classList.toggle('dark');localStorage.setItem('theme',html.classList.contains('dark')?'dark':'light')})});
+    // Navbar scroll
+    var nav=document.getElementById('navbar');
+    // Mobile menu
+    var mb=document.getElementById('mobileMenuBtn'),mm=document.getElementById('mobileMenu');
+    mb.addEventListener('click',function(){mm.classList.toggle('hidden')});
+    mm.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){mm.classList.add('hidden')})});
+    // Back to top
+    var btt=document.getElementById('backToTop');
+    // Cached reveal elements
+    var revealEls=document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.section-page');
+    var revealArr=[];for(var i=0;i<revealEls.length;i++)revealArr.push(revealEls[i]);
+    var winH=window.innerHeight;
+    // Counter animation
+    var ca=false;
+    function ac(){if(ca)return;var s=document.querySelector('.bg-primary-600');if(!s)return;var r=s.getBoundingClientRect();if(r.top<winH&&r.bottom>0){ca=true;document.querySelectorAll('.counter').forEach(function(c){var t=parseFloat(c.getAttribute('data-target')),d=t%1!==0,dur=2000,st=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1),e=1-Math.pow(1-p,3),cur=e*t;c.textContent=d?cur.toFixed(2):Math.floor(cur).toLocaleString();if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}}
+    // Single throttled scroll handler
+    var ticking=false;
+    function onScroll(){if(!ticking){requestAnimationFrame(function(){nav.classList.toggle('nav-scrolled',window.scrollY>20);btt.classList.toggle('visible',window.scrollY>400);var stillHidden=[];for(var j=0;j<revealArr.length;j++){var el=revealArr[j];if(el.classList.contains('active')){el.classList.add('visible')}else if(el.getBoundingClientRect().top<winH-60){el.classList.add('active','visible')}else{stillHidden.push(el)}}revealArr=stillHidden;ac();ticking=false});ticking=true}}
+    window.addEventListener('scroll',onScroll);onScroll();
+    // FAQ
+    window.toggleFaq=function(btn){var a=btn.closest('.faq-item').querySelector('.faq-answer'),ic=btn.querySelector('svg'),op=a.classList.contains('open');document.querySelectorAll('.faq-answer').forEach(function(f){f.classList.remove('open')});document.querySelectorAll('.faq-item svg').forEach(function(i){i.style.transform='rotate(0deg)'});if(!op){a.classList.add('open');ic.style.transform='rotate(180deg)'}};
+    // Copy code
+    window.copyCode=function(btn){var p=btn.closest('.code-block');if(p){var c=p.querySelector('code');if(c){navigator.clipboard.writeText(c.textContent).then(function(){showToast('Copied to clipboard!');var s=btn.innerHTML;btn.innerHTML='<svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';setTimeout(function(){btn.innerHTML=s},1500)})}}};
+    function showToast(m){var c=document.getElementById('toast-container'),t=document.createElement('div');t.className='copied-toast px-4 py-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-sm font-medium rounded-lg shadow-lg';t.textContent=m;c.appendChild(t);setTimeout(function(){t.remove()},1500)}
+    // Language tabs
+    window.switchLang=function(btn,lang){btn.closest('.code-block').querySelectorAll('.lang-tab').forEach(function(t){t.classList.remove('active');t.style.color='';t.style.borderBottomColor='transparent'});btn.classList.add('active');btn.style.borderBottomColor='';btn.closest('.code-block').querySelectorAll('.lang-content').forEach(function(c){c.classList.remove('active')});btn.closest('.code-block').querySelector('[data-lang="'+lang+'"]').classList.add('active')};
+    // Search
+    var sm=document.getElementById('search-modal'),si=document.getElementById('search-input'),sb=document.getElementById('searchBtn'),sr=document.getElementById('search-results');
+    var searchMap={Features:'#features',Pricing:'#pricing',Documentation:'#docs','API Playground':'#playground',FAQ:'#faq',Changelog:'#faq','How It Works':'#how-it-works',Authentication:'#features','Rate Limiting':'#features',Webhooks:'#pricing',SDKs:'#features','Getting Started':'#cta'};
+    var searchItems=Object.keys(searchMap);
+    function openSearch(){sm.classList.remove('hidden');si.focus()}
+    function closeSearch(){sm.classList.add('hidden');si.value='';sr.innerHTML='<div class="px-3 py-6 text-center text-sm text-gray-400">Type to search...</div>'}
+    sb.addEventListener('click',openSearch);
+    sm.addEventListener('click',function(e){if(e.target===sm)closeSearch()});
+    document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openSearch()}if(e.key==='Escape')closeSearch()});
+    si.addEventListener('input',function(){var q=si.value.toLowerCase().trim();if(!q){sr.innerHTML='<div class="px-3 py-6 text-center text-sm text-gray-400">Type to search...</div>';return}var filtered=searchItems.filter(function(i){return i.toLowerCase().includes(q)});if(!filtered.length){sr.innerHTML='<div class="px-3 py-6 text-center text-sm text-gray-400">No results found</div>';return}    sr.innerHTML=filtered.map(function(i){return '<a href="'+searchMap[i]+'" onclick="document.getElementById(\'search-modal\').classList.add(\'hidden\')" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-800 transition-colors"><svg class="w-4 h-4 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span class="text-sm">'+i+'</span></a>'}).join('')});
+    // Playground
+    window.runPlayground=function(){var m=document.getElementById('pgMethod').value,ep=document.getElementById('pgEndpoint').value,pg=document.getElementById('pgOutput'),ps=document.getElementById('pgStatus');pg.innerHTML='<span class="text-gray-500">Loading...</span>';setTimeout(function(){var responses={'GET /api/v1/users':'{\n  "success": true,\n  "data": [\n    {"id": 1, "name": "John Doe", "email": "john@example.com", "role": "admin"},\n    {"id": 2, "name": "Jane Smith", "email": "jane@example.com", "role": "user"}\n  ],\n  "meta": {"total": 142, "page": 1, "per_page": 20}\n}','GET /api/v1/products':'{\n  "success": true,\n  "data": [\n    {"id": 101, "name": "API Pro License", "price": 49.99, "currency": "USD", "active": true}\n  ]\n}','GET /api/v1/orders':'{\n  "success": true,\n  "data": [\n    {"order_id": "ord_8x7k2m", "user_id": 1, "total": 99.98, "status": "confirmed"}\n  ]\n}','GET /api/v1/auth/login':'{\n  "success": true,\n  "data": {\n    "token": "eyJhbGciOiJIUzI1NiIs...",\n    "expires_in": 3600\n  }\n}','POST /api/v1/users':'{\n  "success": true,\n  "data": {\n    "id": 3, "name": "New User", "email": "new@example.com"\n  }\n}','POST /api/v1/products':'{\n  "success": true,\n  "data": {"id": 102, "name": "New Product", "price": 29.99}\n}','POST /api/v1/orders':'{\n  "success": true,\n  "data": {"order_id": "ord_9m3k5p", "total": 29.99, "status": "confirmed"}\n}','POST /api/v1/auth/login':'{\n  "success": true,\n  "data": {\n    "token": "eyJhbGciOiJIUzI1NiIs...",\n    "expires_in": 3600\n  }\n}','PUT /api/v1/users':'{\n  "success": true,\n  "data": {"id": 1, "name": "Updated Name", "email": "john@example.com"}\n}','PUT /api/v1/products':'{\n  "success": true,\n  "data": {"id": 101, "name": "Updated License", "price": 59.99}\n}','PUT /api/v1/orders':'{\n  "success": true,\n  "data": {"order_id": "ord_8x7k2m", "status": "shipped"}\n}','PUT /api/v1/auth/login':'{\n  "success": true,\n  "message": "Token refreshed"\n}','DELETE /api/v1/users':'{\n  "success": true,\n  "message": "User deleted"\n}','DELETE /api/v1/products':'{\n  "success": true,\n  "message": "Product deleted"\n}','DELETE /api/v1/orders':'{\n  "success": true,\n  "message": "Order cancelled"\n}','DELETE /api/v1/auth/login':'{\n  "success": true,\n  "message": "Session terminated"\n}'};var key=m+' '+ep;pg.textContent=responses[key]||'{\n  "success": true,\n  "message": "Operation completed"\n}';ps.textContent=m==='GET'?'200 OK':m==='POST'?'201 Created':m==='PUT'?'200 OK':'204 No Content';ps.className='text-xs mono '+((m==='DELETE')?'text-yellow-400':'text-green-400')},400)};
+    // Newsletter
+    window.handleNewsletter=function(e){e.preventDefault();var msg=document.getElementById('newsletter-msg');msg.classList.remove('hidden');e.target.querySelector('input').value='';setTimeout(function(){msg.classList.add('hidden')},3000)};
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'})}})});
+})();
+</script>
+</body>
+</html>
